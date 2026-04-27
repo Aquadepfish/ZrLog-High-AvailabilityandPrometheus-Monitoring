@@ -1,0 +1,45 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: '192.168.223.20'
+    static_configs:
+      - targets: ['192.168.223.20:9100']
+        labels:
+          instance: 'HAProxy1'
+
+  - job_name: '192.168.223.21'
+    static_configs:
+      - targets: ['192.168.223.21:9100']
+        labels:
+          instance: 'ZrLog1'
+
+  - job_name: '192.168.223.22'
+    static_configs:
+      - targets: ['192.168.223.22:9100']
+        labels:
+          instance: 'MariaDB'
+
+  # ===================== 补齐 MySQL 指标采集 =====================
+  - job_name: 'mysql-192.168.223.22'
+    static_configs:
+      - targets: ['192.168.223.22:9104']
+        labels:
+          instance: 'MariaDB-MySQL'
+
+  - job_name: '192.168.223.23'
+    static_configs:
+      - targets: ['192.168.223.23:9100']
+        labels:
+          instance: 'HAProxy2'
+
+  - job_name: '192.168.223.24'
+    static_configs:
+      - targets: ['192.168.223.24:9100']
+        labels:
+          instance: 'ZrLog2'

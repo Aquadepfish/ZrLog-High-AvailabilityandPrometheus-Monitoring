@@ -1,0 +1,17 @@
+# 忽略日志文件
+*.log
+*.out
+
+# 忽略安装包
+*.tar.gz
+*.zip
+*.rpm
+
+# 忽略临时文件
+*.tmp
+*.swp
+.DS_Store
+
+# 忽略运行数据
+data/
+logs/
